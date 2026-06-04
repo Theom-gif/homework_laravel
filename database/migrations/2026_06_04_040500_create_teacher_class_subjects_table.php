@@ -11,6 +11,27 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('teacher_class_subjects')) {
+            Schema::table('teacher_class_subjects', function (Blueprint $table) {
+                $table->foreign('teacher_id')
+                    ->references('id')
+                    ->on('teachers')
+                    ->cascadeOnDelete();
+
+                $table->foreign('class_id')
+                    ->references('id')
+                    ->on('classes')
+                    ->cascadeOnDelete();
+
+                $table->foreign('subject_id')
+                    ->references('id')
+                    ->on('subjects')
+                    ->cascadeOnDelete();
+            });
+
+            return;
+        }
+
         Schema::create('teacher_class_subjects', function (Blueprint $table) {
             $table->id();
 
